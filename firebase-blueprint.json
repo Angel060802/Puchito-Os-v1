@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado del propietario de PUCHITO OS, preferencias y progreso de gamificación.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "currency": { "type": "string", "enum": ["MXN"] },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 16 },
+        "gamerTag": { "type": "string", "maxLength": 60 },
+        "gamerBio": { "type": "string", "maxLength": 240 },
+        "favoriteQuoteIndex": { "type": "number" },
+        "schemaVersion": { "type": "number" }
+      },
+      "required": ["ownerId", "displayName", "currency", "timezone", "xp", "level", "streakDays"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Libro mayor único de movimientos de efectivo. Garantiza las 10 reglas contables.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "income",
+            "expense",
+            "receivable_payment",
+            "debt_payment",
+            "loan_received",
+            "loan_given",
+            "savings_deposit",
+            "savings_withdraw",
+            "adjustment"
+          ]
+        },
+        "amount": { "type": "number" },
+        "cashDelta": { "type": "number" },
+        "category": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "method": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "linkedEntityId": { "type": "string", "maxLength": 128 },
+        "linkedEntityType": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "kind", "amount", "cashDelta", "category", "date", "method", "description"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categoría personalizada de ingreso o gasto.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["income", "expense"] }
+      },
+      "required": ["ownerId", "name", "type"]
+    },
+    "Receivable": {
+      "title": "Receivable",
+      "description": "Cuenta por cobrar (sección Me Deben).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "personName": { "type": "string", "maxLength": 120 },
+        "concept": { "type": "string", "maxLength": 180 },
+        "agreementType": { "type": "string", "maxLength": 60 },
+        "totalAmount": { "type": "number" },
+        "initialDeposit": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "pendingBalance": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 10 },
+        "nextPaymentDate": { "type": "string", "maxLength": 10 },
+        "frequency": { "type": "string", "maxLength": 40 },
+        "installmentsCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "settled"] },
+        "notes": { "type": "string", "maxLength": 800 }
+      },
+      "required": ["ownerId", "personName", "concept", "totalAmount", "paidAmount", "pendingBalance", "startDate", "status"]
+    },
+    "ReceivablePayment": {
+      "title": "ReceivablePayment",
+      "description": "Historial de abonos recibidos de un acuerdo Me Deben.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "receivableId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 10 },
+        "method": { "type": "string", "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 300 },
+        "txId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["ownerId", "receivableId", "amount", "date", "method"]
+    },
+    "Debt": {
+      "title": "Debt",
+      "description": "Obligación o deuda personal (sección Yo Debo).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "creditorName": { "type": "string", "maxLength": 120 },
+        "concept": { "type": "string", "maxLength": 180 },
+        "debtType": { "type": "string", "maxLength": 60 },
+        "totalAmount": { "type": "number" },
+        "initialPaid": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "pendingBalance": { "type": "number" },
+        "interestRate": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 10 },
+        "nextPaymentDate": { "type": "string", "maxLength": 10 },
+        "frequency": { "type": "string", "maxLength": 40 },
+        "installmentsCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "settled"] },
+        "notes": { "type": "string", "maxLength": 800 }
+      },
+      "required": ["ownerId", "creditorName", "concept", "totalAmount", "paidAmount", "pendingBalance", "startDate", "status"]
+    },
+    "DebtPayment": {
+      "title": "DebtPayment",
+      "description": "Historial de abonos realizados a una deuda Yo Debo.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "debtId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 10 },
+        "method": { "type": "string", "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 300 },
+        "txId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["ownerId", "debtId", "amount", "date", "method"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Presupuesto mensual por categoría.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "month": { "type": "string", "maxLength": 7 },
+        "category": { "type": "string", "maxLength": 80 },
+        "limitAmount": { "type": "number" }
+      },
+      "required": ["ownerId", "month", "category", "limitAmount"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Meta de ahorro personal.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "targetAmount": { "type": "number" },
+        "savedAmount": { "type": "number" },
+        "targetDate": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["active", "completed"] }
+      },
+      "required": ["ownerId", "name", "targetAmount", "savedAmount", "status"]
+    },
+    "SavingsContribution": {
+      "title": "SavingsContribution",
+      "description": "Aportación o retiro de una meta de ahorro.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "goalId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "kind": { "type": "string", "enum": ["deposit", "withdraw"] },
+        "date": { "type": "string", "maxLength": 10 },
+        "note": { "type": "string", "maxLength": 300 },
+        "txId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["ownerId", "goalId", "amount", "kind", "date"]
+    },
+    "PersonalGoal": {
+      "title": "PersonalGoal",
+      "description": "Meta personal, financiera o laboral.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "area": { "type": "string", "enum": ["personal", "financiera", "laboral"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "targetValue": { "type": "number" },
+        "currentValue": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "deadline": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "notes": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["ownerId", "area", "title", "targetValue", "currentValue", "status"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Tarea, hábito o misión diaria/semanal.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["task", "habit", "daily_mission", "weekly_mission"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "priority": { "type": "string", "enum": ["alta", "media", "baja"] },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "completed": { "type": "boolean" },
+        "lastCompletedDate": { "type": "string", "maxLength": 10 },
+        "streak": { "type": "number" },
+        "xpReward": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 }
+      },
+      "required": ["ownerId", "kind", "title", "priority", "completed", "xpReward"]
+    },
+    "XpEvent": {
+      "title": "XpEvent",
+      "description": "Registro único e inmutable de experiencia otorgada por acciones reales.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "sourceType": { "type": "string", "maxLength": 40 },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "points": { "type": "number" },
+        "label": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["ownerId", "sourceType", "sourceId", "points", "label"]
+    },
+    "WorkTrip": {
+      "title": "WorkTrip",
+      "description": "Comisión o viaje laboral con control de viáticos separado de finanzas personales.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "destination": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 10 },
+        "endDate": { "type": "string", "maxLength": 10 },
+        "budgetReceived": { "type": "number" },
+        "spentAmount": { "type": "number" },
+        "pendingActivities": { "type": "string", "maxLength": 600 },
+        "pendingReceipts": { "type": "string", "maxLength": 600 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["active", "closed"] }
+      },
+      "required": ["ownerId", "title", "date", "budgetReceived", "spentAmount", "status"]
+    },
+    "WorkExpense": {
+      "title": "WorkExpense",
+      "description": "Gasto individual de una comisión laboral.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "tripId": { "type": "string", "maxLength": 128 },
+        "concept": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 10 },
+        "hasReceipt": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "linkedPersonalTxId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["ownerId", "tripId", "concept", "amount", "date", "hasReceipt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Entrada privada de bienestar, estado de ánimo y reflexión.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 10 },
+        "mood": { "type": "string", "enum": ["excelente", "bien", "tranquilo", "cansado", "estresado", "triste"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "reflection": { "type": "string", "maxLength": 1200 }
+      },
+      "required": ["ownerId", "date", "mood", "title", "content"]
+    },
+    "GameItem": {
+      "title": "GameItem",
+      "description": "Registro de juego en la biblioteca Gaming.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "genre": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["favorito", "jugando", "pendiente", "completado"] },
+        "progressPct": { "type": "number" },
+        "hoursPlayed": { "type": "number" },
+        "rating": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 600 }
+      },
+      "required": ["ownerId", "title", "platform", "status", "progressPct"]
+    },
+    "NosotrosItem": {
+      "title": "NosotrosItem",
+      "description": "Carta, sobre interactivo, recuerdo, cupón, plan, fecha especial o foto privada.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["carta", "sobre", "recuerdo", "cupon", "plan", "fecha", "foto"] },
+        "envelopeKey": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 160 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "date": { "type": "string", "maxLength": 10 },
+        "photoUrl": { "type": "string", "maxLength": 1200 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "redeemed": { "type": "boolean" }
+      },
+      "required": ["ownerId", "kind", "title", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Perfil privado y gamificación del propietario." },
+    "/users/{userId}/transactions/{txId}": { "schema": "Transaction", "description": "Libro mayor único de efectivo." },
+    "/users/{userId}/categories/{catId}": { "schema": "Category", "description": "Categorías personalizadas." },
+    "/users/{userId}/receivables/{recId}": { "schema": "Receivable", "description": "Acuerdos de dinero que me deben." },
+    "/users/{userId}/receivablePayments/{payId}": { "schema": "ReceivablePayment", "description": "Abonos recibidos." },
+    "/users/{userId}/debts/{debtId}": { "schema": "Debt", "description": "Obligaciones yo debo." },
+    "/users/{userId}/debtPayments/{payId}": { "schema": "DebtPayment", "description": "Abonos realizados a deudas." },
+    "/users/{userId}/budgets/{budgetId}": { "schema": "Budget", "description": "Presupuestos mensuales por categoría." },
+    "/users/{userId}/savingsGoals/{goalId}": { "schema": "SavingsGoal", "description": "Metas de ahorro." },
+    "/users/{userId}/savingsContributions/{contribId}": { "schema": "SavingsContribution", "description": "Aportaciones de ahorro." },
+    "/users/{userId}/goals/{goalId}": { "schema": "PersonalGoal", "description": "Metas personales, financieras y laborales." },
+    "/users/{userId}/tasks/{taskId}": { "schema": "TaskItem", "description": "Tareas, hábitos y misiones." },
+    "/users/{userId}/xpEvents/{eventId}": { "schema": "XpEvent", "description": "Eventos inmutables de XP." },
+    "/users/{userId}/workTrips/{tripId}": { "schema": "WorkTrip", "description": "Comisiones y viáticos laborales." },
+    "/users/{userId}/workExpenses/{expId}": { "schema": "WorkExpense", "description": "Gastos laborales por comisión." },
+    "/users/{userId}/journalEntries/{entryId}": { "schema": "JournalEntry", "description": "Diario personal de bienestar." },
+    "/users/{userId}/games/{gameId}": { "schema": "GameItem", "description": "Biblioteca de juegos y progreso." },
+    "/users/{userId}/nosotrosItems/{itemId}": { "schema": "NosotrosItem", "description": "Cartas, sobres, fotos y recuerdos privados." }
+  }
+}

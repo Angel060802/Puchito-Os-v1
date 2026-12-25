@@ -1,0 +1,6 @@
+{
+  "name": "PUCHITO OS",
+  "description": "Sistema operativo personal privado de finanzas en MXN, metas, trabajo, bienestar, gaming y recuerdos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
