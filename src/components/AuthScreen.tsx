@@ -101,10 +101,10 @@ export const AuthScreen: React.FC = () => {
               Espacio personal privado
             </p>
             <h1 className="font-display text-4xl xl:text-5xl font-bold leading-tight text-white text-balance">
-              Tu dinero, metas y bienestar en un solo lugar.
+              App para mi puchito.
             </h1>
             <p className="mt-4 text-base text-[#D4D4E0] leading-relaxed">
-              Diseñado para tu día a día en iPhone con sincronización privada en la nube, contabilidad precisa en pesos mexicanos y respaldo total de tu información.
+              Te amo tanto amor.
             </p>
             <div className="mt-8 flex items-center gap-6 text-xs text-[#A1A1B5]">
               <span className="flex items-center gap-1.5">
