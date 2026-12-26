@@ -80,9 +80,9 @@ export const AuthScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090D] text-[#F4F4F6] flex flex-col lg:grid lg:grid-cols-12">
+    <div className="min-h-screen w-full bg-[#09090D] text-[#F4F4F6] flex flex-col lg:grid lg:grid-cols-12">
       {/* Left luxury obsidian visual panel (desktop) */}
-      <div className="relative hidden lg:flex lg:col-span-6 xl:col-span-7 overflow-hidden bg-[#0D0D14]">
+      <div className="relative flex min-h-[240px] h-[32vh] lg:h-auto lg:min-h-screen lg:col-span-6 xl:col-span-7 overflow-hidden bg-[#0D0D14]">
         <img
           src={AUTH_BG}
           alt="Arquitectura oscura de obsidiana"
