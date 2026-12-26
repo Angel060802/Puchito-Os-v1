@@ -15,7 +15,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
-          id: '/',
+          id: '/Puchito-Os-v1/',
           name: 'PUCHITO OS',
           short_name: 'PUCHITO OS',
           description: 'Sistema operativo personal privado de finanzas en MXN, metas, trabajo, bienestar y gaming.',
@@ -24,23 +24,23 @@ export default defineConfig(() => {
           display: 'standalone',
           orientation: 'portrait',
           lang: 'es-MX',
-          start_url: '/',
-          scope: '/',
+          start_url: '/Puchito-Os-v1/',
+          scope: '/Puchito-Os-v1/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/Puchito-Os-v1/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/Puchito-Os-v1/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/Puchito-Os-v1/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
