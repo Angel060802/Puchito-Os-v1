@@ -3,7 +3,7 @@ import { Eye, EyeOff, Lock, Mail, ShieldCheck, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { FieldLabel, inputClass, PWAInstallButton } from './ui/Primitives';
 
-const AUTH_BG = '/src/assets/images/puchito_auth_bg_1798162114980.jpg';
+const AUTH_BG = '/Puchito-Os-v1/src/assets/images/275dde77-660c-4ae3-a320-fb67800aa93f.jpeg';
 
 type Mode = 'login' | 'register' | 'reset';
 
